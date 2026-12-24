@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q -o CastTV_Android_Project.zip
+        run: unzip -q -o CastTV_Android_Project_v2.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -17,7 +17,7 @@ jobs:
           gradle-version: '8.11.1'
       - name: Build and test
         working-directory: CastTV-Android
-        run: gradle testDebugUnitTest assembleDebug --stacktrace
+        run: gradle testDebugUnitTest assembleDebug --continue
       - uses: actions/upload-artifact@v4
         with:
           name: CastTV-debug-apk
